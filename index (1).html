@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عارة نيوز - أخبار عارة وعرعرة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:#f5f2ed; color:#1a1208; direction:rtl; }
+:root {
+  --gold:#b8860b; --gold-light:#d4a520;
+  --card:#fff; --border:#e2d9c8;
+  --muted:#7a6a50; --red:#c0392b;
+  --warm:#f0e8d8; --warm2:#e8dcc8;
+}
+
+/* TOP BAR */
+.top-bar {
+  background:var(--gold); color:#fff8e8;
+  text-align:center; font-size:12px;
+  font-weight:700; padding:6px;
+}
+
+/* HEADER */
+header {
+  background:#fffdf8;
+  border-bottom:3px solid var(--gold);
+}
+.header-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center;
+  justify-content:space-between; padding:14px 20px;
+}
+.logo-area { display:flex; align-items:center; gap:12px; }
+.logo-emblem {
+  width:52px; height:52px; background:var(--gold);
+  border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:22px;
+  font-weight:900; color:#fff8e8; flex-shrink:0;
+}
+.logo-text h1 { font-size:24px; font-weight:900; color:var(--gold); line-height:1; }
+.logo-text p { font-size:11px; color:var(--muted); margin-top:2px; }
+.header-date { text-align:center; color:var(--muted); font-size:12px; }
+.header-date .day { font-size:18px; font-weight:700; color:var(--gold); display:block; }
+
+/* NAV */
+nav { background:#fffdf8; border-bottom:1px solid var(--border); }
+.nav-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; overflow-x:auto; scrollbar-width:none;
+}
+.nav-inner::-webkit-scrollbar { display:none; }
+nav a {
+  color:var(--muted); text-decoration:none;
+  font-size:13px; font-weight:600;
+  padding:12px 16px; white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:all 0.2s; cursor:pointer; display:block;
+}
+nav a:hover, nav a.active { color:var(--gold); border-bottom-color:var(--gold); }
+
+/* BREAKING */
+.breaking-bar { background:var(--red); padding:7px 0; overflow:hidden; }
+.breaking-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center; gap:12px; padding:0 20px;
+}
+.breaking-label {
+  background:#fff; color:var(--red);
+  font-size:10px; font-weight:900;
+  padding:2px 8px; border-radius:3px; flex-shrink:0;
+}
+.breaking-scroll {
+  overflow:hidden; flex:1;
+  white-space:nowrap;
+}
+.breaking-text {
+  display:inline-block;
+  font-size:13px; font-weight:600; color:#fff;
+  animation: ticker 30s linear infinite;
+}
+@keyframes ticker {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* STATUS */
+.status-bar {
+  max-width:1100px; margin:16px auto 0;
+  padding:0 20px;
+  display:flex; align-items:center; gap:10px;
+}
+.status-pill {
+  display:flex; align-items:center; gap:7px;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:5px 14px;
+  font-size:11px; color:var(--muted); flex:1;
+}
+.dot { width:7px; height:7px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+.dot.live { background:#27ae60; animation:pulse 2s infinite; }
+.dot.err  { background:var(--red); }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+.refresh-all {
+  background:var(--gold); color:#fff8e8;
+  border:none; padding:7px 18px; border-radius:20px;
+  font-family:'Cairo',sans-serif; font-size:12px;
+  font-weight:700; cursor:pointer; white-space:nowrap;
+  transition:opacity 0.2s;
+}
+.refresh-all:hover { opacity:0.85; }
+.refresh-all:disabled { opacity:0.5; cursor:wait; }
+
+/* MAIN LAYOUT */
+main {
+  max-width:1100px; margin:16px auto 0;
+  padding:0 20px 40px;
+  display:grid; grid-template-columns:2fr 1fr; gap:20px;
+}
+@media(max-width:680px) {
+  main { grid-template-columns:1fr; }
+  .header-inner { flex-direction:column; gap:8px; text-align:center; }
+}
+
+.section-title {
+  font-size:12px; font-weight:700; color:var(--gold);
+  border-right:3px solid var(--gold);
+  padding-right:8px; margin-bottom:14px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.section-title a {
+  font-size:10px; color:var(--muted); text-decoration:none; font-weight:400;
+}
+.section-title a:hover { color:var(--gold); }
+
+/* NEWS CARDS */
+.featured-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; overflow:hidden; margin-bottom:16px;
+  cursor:pointer; transition:border-color 0.2s, box-shadow 0.2s;
+  text-decoration:none; display:block; color:inherit;
+}
+.featured-card:hover { border-color:var(--gold); box-shadow:0 3px 12px rgba(184,134,11,0.1); }
+
+.card-hero {
+  width:100%; height:180px;
+  background:var(--warm);
+  display:flex; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.card-hero img { width:100%; height:100%; object-fit:cover; }
+.card-hero .no-img { font-size:48px; opacity:0.3; }
+.hero-src {
+  position:absolute; top:10px; right:10px;
+  background:var(--gold); color:#fff8e8;
+  font-size:10px; font-weight:700;
+  padding:3px 9px; border-radius:3px;
+}
+.hero-time {
+  position:absolute; bottom:10px; left:10px;
+  background:rgba(255,255,255,0.9);
+  font-size:10px; color:var(--muted);
+  padding:2px 7px; border-radius:3px;
+}
+.card-body { padding:14px; }
+.card-body h2 { font-size:16px; font-weight:700; line-height:1.55; margin-bottom:6px; }
+.card-body p  { font-size:13px; color:var(--muted); line-height:1.7; }
+.read-link { display:inline-block; margin-top:8px; font-size:12px; color:var(--gold); font-weight:700; }
+
+/* NEWS ROW */
+.news-row {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; padding:11px 12px; margin-bottom:9px;
+  display:flex; gap:10px; align-items:flex-start;
+  text-decoration:none; color:inherit;
+  transition:border-color 0.2s;
+}
+.news-row:hover { border-color:var(--gold); }
+.row-num {
+  font-size:18px; font-weight:900;
+  color:var(--gold); opacity:0.3;
+  flex-shrink:0; line-height:1.2; width:22px;
+}
+.row-body h3 { font-size:13px; font-weight:700; line-height:1.5; margin-bottom:4px; }
+.row-meta { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
+.badge {
+  font-size:10px; font-weight:700;
+  padding:2px 7px; border-radius:3px;
+}
+.b-panet { background:#e0f5f5; color:#0a6060; }
+.b-alj   { background:#fdf4e0; color:#7a5500; }
+.b-bbc   { background:#fff0e0; color:#8b3a00; }
+.b-local { background:#f0ece0; color:#5a4400; }
+.b-def   { background:var(--warm2); color:var(--muted); }
+.row-time { font-size:10px; color:var(--muted); }
+
+/* SIDEBAR */
+.sidebar-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:14px; margin-bottom:16px;
+}
+.s-item {
+  padding:9px 0; border-bottom:1px solid var(--border);
+  text-decoration:none; color:inherit; display:block;
+}
+.s-item:last-child { border-bottom:none; padding-bottom:0; }
+.s-item:first-child { padding-top:0; }
+.s-item h4 { font-size:12px; font-weight:600; line-height:1.5; margin-bottom:3px; transition:color 0.2s; }
+.s-item:hover h4 { color:var(--gold); }
+.s-time { font-size:10px; color:var(--muted); }
+
+/* SPINNER */
+.spinner {
+  width:26px; height:26px;
+  border:3px solid var(--warm2); border-top-color:var(--gold);
+  border-radius:50%; animation:spin 0.8s linear infinite;
+  margin:0 auto 10px;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.loading-box { text-align:center; padding:28px; color:var(--muted); font-size:13px; }
+.err-box { text-align:center; padding:20px; color:var(--red); font-size:13px; }
+
+/* QUICK LINKS */
+.quick-link {
+  display:block; font-size:12px; text-decoration:none;
+  padding:7px 10px; border-radius:6px;
+  border:1px solid var(--border); margin-bottom:6px;
+  transition:border-color 0.2s;
+}
+.quick-link:hover { border-color:var(--gold); }
+
+/* FOOTER */
+footer {
+  background:var(--warm2); border-top:1px solid var(--border);
+  padding:20px; text-align:center;
+  color:var(--muted); font-size:11px;
+}
+footer a { color:var(--gold); text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">🕌 بوابة أخبار عارة وعرعرة — أخبار حقيقية من مصادر موثوقة</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-emblem">ع</div>
+      <div class="logo-text">
+        <h1>عارة نيوز</h1>
+        <p>أخبار عارة · عرعرة · المثلث · والعالم</p>
+      </div>
+    </div>
+    <div class="header-date">
+      <span class="day" id="current-day"></span>
+      <span id="current-date"></span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <a class="active" data-tab="home"    onclick="showTab(this)">🏠 الرئيسية</a>
+    <a data-tab="local"   onclick="showTab(this)">🏘️ عارة وعرعرة</a>
+    <a data-tab="arab"    onclick="showTab(this)">🌙 المجتمع العربي</a>
+    <a data-tab="world"   onclick="showTab(this)">🌍 الجزيرة</a>
+    <a data-tab="bbc"     onclick="showTab(this)">📡 BBC عربي</a>
+  </div>
+</nav>
+
+<div class="breaking-bar">
+  <div class="breaking-inner">
+    <div class="breaking-label">عاجل</div>
+    <div class="breaking-scroll">
+      <span class="breaking-text" id="breaking-text">جاري تحميل آخر الأخبار...</span>
+    </div>
+  </div>
+</div>
+
+<div class="status-bar">
+  <div class="status-pill">
+    <div class="dot" id="sdot"></div>
+    <span id="status-text">جاري تحميل الأخبار من المصادر...</span>
+  </div>
+  <button class="refresh-all" id="refresh-btn" onclick="loadAll()">🔄 تحديث</button>
+</div>
+
+<main>
+  <!-- MAIN COLUMN -->
+  <div>
+    <div id="tab-home">
+      <div class="section-title">
+        أبرز أخبار عارة وعرعرة
+        <a href="https://www.panet.co.il" target="_blank">بانيت ←</a>
+      </div>
+      <div id="featured-local">
+        <div class="loading-box"><div class="spinner"></div><p>جاري التحميل...</p></div>
+      </div>
+
+      <div class="section-title" style="margin-top:4px;">
+        أخبار الجزيرة
+        <a href="https://www.aljazeera.net" target="_blank">الجزيرة ←</a>
+      </div>
+      <div id="list-alj">
+        <div class="loading-box"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-local" style="display:none;">
+      <div class="section-title">أخبار عارة وعرعرة — بانيت</div>
+      <div id="list-local-full">
+        <div class="loading-box"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-arab" style="display:none;">
+      <div class="section-title">أخبار المجتمع العربي — بانيت</div>
+      <div id="list-arab">
+        <div class="loading-box"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-world" style="display:none;">
+      <div class="section-title">أخبار الجزيرة العربية</div>
+      <div id="list-world">
+        <div class="loading-box"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div id="tab-bbc" style="display:none;">
+      <div class="section-title">BBC عربي</div>
+      <div id="list-bbc">
+        <div class="loading-box"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div>
+    <div class="sidebar-card">
+      <div class="section-title">أخبار BBC عربي</div>
+      <div id="sidebar-bbc">
+        <div class="loading-box" style="padding:14px;"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="section-title">روابط مباشرة</div>
+      <a class="quick-link" href="https://www.panet.co.il" target="_blank" style="color:#0a6060;">📰 بانيت — أخبار المجتمع العربي</a>
+      <a class="quick-link" href="https://www.panet.co.il/arabsearch?q=%D8%B9%D8%A7%D8%B1%D8%A9" target="_blank" style="color:#0a6060;">🔍 بانيت — بحث عن عارة</a>
+      <a class="quick-link" href="https://www.aljazeera.net" target="_blank" style="color:#7a5500;">🌍 الجزيرة العربية</a>
+      <a class="quick-link" href="https://www.bbc.com/arabic" target="_blank" style="color:#8b3a00;">📡 BBC عربي</a>
+      <a class="quick-link" href="https://www.ara.muni.il" target="_blank" style="color:var(--gold);">🏛️ المجلس المحلي عارة</a>
+    </div>
+
+    <div class="sidebar-card" style="background:var(--warm); border-color:#d4c07a;">
+      <div class="section-title" style="color:#7a5500; border-color:#7a5500;">ℹ️ حول الموقع</div>
+      <p style="font-size:12px; color:var(--muted); line-height:1.7;">
+        عارة نيوز يجمع الأخبار تلقائياً من مصادر موثوقة:
+        <strong>بانيت</strong> للأخبار المحلية،
+        <strong>الجزيرة</strong> للأخبار العربية والدولية،
+        و<strong>BBC عربي</strong> للأخبار العالمية.
+        الأخبار تُحدَّث عند كل زيارة.
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>عارة نيوز — بوابة إخبارية لأبناء عارة وعرعرة</p>
+  <p style="margin-top:4px;">
+    المصادر: <a href="https://www.panet.co.il" target="_blank">بانيت</a> ·
+    <a href="https://www.aljazeera.net" target="_blank">الجزيرة</a> ·
+    <a href="https://www.bbc.com/arabic" target="_blank">BBC عربي</a>
+  </p>
+  <p style="margin-top:6px; font-size:10px;">
+    الأخبار مصدرها مواقع خارجية. عارة نيوز لا تتحمل مسؤولية المحتوى.
+  </p>
+</footer>
+
+<script>
+// =====================
+// CONFIGURATION
+// =====================
+const RSS2JSON = 'https://api.rss2json.com/v1/api.json?rss_url=';
+
+// RSS feeds
+const FEEDS = {
+  // Panet Arabic news (local Arab community in Israel)
+  panet_local:  RSS2JSON + encodeURIComponent('https://www.panet.co.il/rss/category/2'),
+  panet_all:    RSS2JSON + encodeURIComponent('https://www.panet.co.il/rss/category/1'),
+  // Al Jazeera Arabic
+  aljazeera:    RSS2JSON + encodeURIComponent('https://www.aljazeera.net/xml/rss/all.xml'),
+  // BBC Arabic
+  bbc_arabic:   RSS2JSON + encodeURIComponent('https://feeds.bbci.co.uk/arabic/rss.xml'),
+};
+
+// Keywords to filter for Ara/Arara related news
+const ARA_KEYWORDS = ['عارة','عرعرة','وادي عارة','كفرقرع','المثلث','باقة الغربية'];
+
+// =====================
+// DATE
+// =====================
+const DAYS_AR   = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS_AR = ['يناير','فبراير','مارس','أبريل','مايو','يونيو',
+                   'يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function setDate() {
+  const d = new Date();
+  document.getElementById('current-day').textContent  = DAYS_AR[d.getDay()];
+  document.getElementById('current-date').textContent =
+    `${d.getDate()} ${MONTHS_AR[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+// =====================
+// TABS
+// =====================
+function showTab(el) {
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+  const tab = el.dataset.tab;
+  document.querySelectorAll('main > div:first-child > div[id^="tab-"]')
+    .forEach(d => d.style.display = 'none');
+  document.getElementById('tab-' + tab).style.display = 'block';
+}
+
+// =====================
+// FETCH RSS
+// =====================
+async function fetchFeed(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+// =====================
+// TIME AGO
+// =====================
+function timeAgo(dateStr) {
+  if (!dateStr) return '';
+  const diff = (Date.now() - new Date(dateStr)) / 60000; // minutes
+  if (diff < 60)   return `منذ ${Math.round(diff)} دقيقة`;
+  if (diff < 1440) return `منذ ${Math.round(diff/60)} ساعة`;
+  return `منذ ${Math.round(diff/1440)} يوم`;
+}
+
+// =====================
+// BADGE CLASS
+// =====================
+function badge(src) {
+  if (!src) return 'b-def';
+  const s = src.toLowerCase();
+  if (s.includes('panet') || s.includes('بانيت')) return 'b-panet';
+  if (s.includes('aljazeera') || s.includes('جزيرة')) return 'b-alj';
+  if (s.includes('bbc')) return 'b-bbc';
+  if (s.includes('عارة') || s.includes('مجلس')) return 'b-local';
+  return 'b-def';
+}
+
+// =====================
+// RENDER FEATURED CARD
+// =====================
+function renderCard(item, sourceName, badgeClass) {
+  const img = item.thumbnail || item.enclosure?.link || '';
+  const imgHtml = img
+    ? `<img src="${img}" alt="" onerror="this.parentElement.innerHTML='<div class=no-img>📰</div>'">`
+    : `<div class="no-img">📰</div>`;
+  return `
+    <a class="featured-card" href="${item.link}" target="_blank" rel="noopener">
+      <div class="card-hero">
+        ${imgHtml}
+        <div class="hero-src">${sourceName}</div>
+        <div class="hero-time">${timeAgo(item.pubDate)}</div>
+      </div>
+      <div class="card-body">
+        <h2>${item.title}</h2>
+        <p>${stripHtml(item.description || item.content || '').substring(0,140)}...</p>
+        <span class="read-link">↗ اقرأ المزيد</span>
+      </div>
+    </a>`;
+}
+
+// =====================
+// RENDER ROW
+// =====================
+function renderRow(item, idx, sourceName, bc) {
+  return `
+    <a class="news-row" href="${item.link}" target="_blank" rel="noopener">
+      <div class="row-num">${idx+1}</div>
+      <div class="row-body">
+        <h3>${item.title}</h3>
+        <div class="row-meta">
+          <span class="badge ${bc}">${sourceName}</span>
+          <span class="row-time">${timeAgo(item.pubDate)}</span>
+        </div>
+      </div>
+    </a>`;
+}
+
+// =====================
+// RENDER SIDEBAR ITEM
+// =====================
+function renderSideItem(item, sourceName) {
+  return `
+    <a class="s-item" href="${item.link}" target="_blank" rel="noopener">
+      <h4>${item.title}</h4>
+      <div class="row-meta">
+        <span class="badge b-bbc">${sourceName}</span>
+        <span class="s-time">${timeAgo(item.pubDate)}</span>
+      </div>
+    </a>`;
+}
+
+function stripHtml(html) {
+  return html.replace(/<[^>]*>/g,'').replace(/&[a-z]+;/g,' ').trim();
+}
+
+function containsAra(text) {
+  return ARA_KEYWORDS.some(k => text.includes(k));
+}
+
+// =====================
+// STATUS
+// =====================
+function setStatus(msg, state) {
+  document.getElementById('status-text').textContent = msg;
+  const d = document.getElementById('sdot');
+  d.className = 'dot' + (state==='live' ? ' live' : state==='err' ? ' err' : '');
+}
+
+function setHtml(id, html) {
+  document.getElementById(id).innerHTML = html;
+}
+
+// =====================
+// LOAD ALL FEEDS
+// =====================
+async function loadAll() {
+  const btn = document.getElementById('refresh-btn');
+  btn.disabled = true; btn.textContent = '⏳ جاري...';
+  setStatus('جاري تحميل الأخبار من بانيت والجزيرة وBBC...', '');
+
+  let loaded = 0;
+  const total = 4;
+  function done() {
+    loaded++;
+    if (loaded === total) {
+      setStatus(`✓ تم تحديث ${loaded} مصادر · ${new Date().toLocaleTimeString('ar')}`, 'live');
+      btn.disabled = false; btn.textContent = '🔄 تحديث';
+    }
+  }
+
+  // 1. PANET LOCAL — filter for Ara/Arara keywords
+  fetchFeed(FEEDS.panet_local).then(data => {
+    const items = (data.items || []);
+    // Filter items mentioning Ara/Arara
+    const araItems = items.filter(i => containsAra(i.title + ' ' + (i.description||'')));
+    const allLocal = araItems.length >= 3 ? araItems : items; // fallback: show all if <3 ara results
+
+    if (!allLocal.length) {
+      setHtml('featured-local', '<div class="err-box">لا توجد أخبار حالياً. حاول لاحقاً.</div>');
+      setHtml('list-local-full', '<div class="err-box">لا توجد أخبار.</div>');
+    } else {
+      // Featured: first item
+      setHtml('featured-local', renderCard(allLocal[0], 'بانيت', 'b-panet'));
+      // List: remaining items
+      setHtml('list-local-full',
+        allLocal.slice(0,10).map((item,i) => renderRow(item, i, 'بانيت', 'b-panet')).join(''));
+    }
+
+    // Breaking news ticker from first item
+    if (allLocal[0]) {
+      document.getElementById('breaking-text').textContent = allLocal[0].title;
+    }
+
+    done();
+  }).catch(err => {
+    setHtml('featured-local', `<div class="err-box">⚠️ تعذّر تحميل بانيت.<br><small>${err.message}</small></div>`);
+    setHtml('list-local-full', '<div class="err-box">⚠️ تعذّر التحميل.</div>');
+    done();
+  });
+
+  // 2. PANET ALL — for arab tab
+  fetchFeed(FEEDS.panet_all).then(data => {
+    const items = data.items || [];
+    if (!items.length) {
+      setHtml('list-arab', '<div class="err-box">لا توجد أخبار.</div>');
+    } else {
+      setHtml('list-arab',
+        items.slice(0,12).map((item,i) => renderRow(item, i, 'بانيت', 'b-panet')).join(''));
+    }
+    done();
+  }).catch(err => {
+    setHtml('list-arab', `<div class="err-box">⚠️ ${err.message}</div>`);
+    done();
+  });
+
+  // 3. AL JAZEERA
+  fetchFeed(FEEDS.aljazeera).then(data => {
+    const items = data.items || [];
+    if (!items.length) {
+      setHtml('list-alj', '<div class="err-box">لا توجد أخبار من الجزيرة.</div>');
+      setHtml('list-world', '<div class="err-box">لا توجد أخبار.</div>');
+    } else {
+      // Home tab: first 5 as rows
+      setHtml('list-alj',
+        items.slice(0,5).map((item,i) => renderRow(item, i, 'الجزيرة', 'b-alj')).join(''));
+      // World tab: more items
+      setHtml('list-world',
+        items.slice(0,15).map((item,i) => renderRow(item, i, 'الجزيرة', 'b-alj')).join(''));
+    }
+    done();
+  }).catch(err => {
+    setHtml('list-alj', `<div class="err-box">⚠️ ${err.message}</div>`);
+    setHtml('list-world', `<div class="err-box">⚠️ ${err.message}</div>`);
+    done();
+  });
+
+  // 4. BBC ARABIC
+  fetchFeed(FEEDS.bbc_arabic).then(data => {
+    const items = data.items || [];
+    if (!items.length) {
+      setHtml('sidebar-bbc', '<div class="err-box">لا توجد أخبار.</div>');
+      setHtml('list-bbc', '<div class="err-box">لا توجد أخبار.</div>');
+    } else {
+      // Sidebar: 4 items
+      setHtml('sidebar-bbc',
+        items.slice(0,4).map(item => renderSideItem(item, 'BBC')).join(''));
+      // BBC tab: full list
+      setHtml('list-bbc',
+        items.slice(0,15).map((item,i) => renderRow(item, i, 'BBC عربي', 'b-bbc')).join(''));
+    }
+    done();
+  }).catch(err => {
+    setHtml('sidebar-bbc', `<div class="err-box">⚠️ ${err.message}</div>`);
+    setHtml('list-bbc', `<div class="err-box">⚠️ ${err.message}</div>`);
+    done();
+  });
+}
+
+// =====================
+// INIT
+// =====================
+setDate();
+loadAll();
+</script>
+</body>
+</html>
